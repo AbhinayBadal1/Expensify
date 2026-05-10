@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ─────────────────────────────────────────────── */
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply font-sans text-text-primary bg-surface-subtle antialiased;
+    min-height: 100dvh;
+  }
+
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ─── Component Layer ─────────────────────────────────────────── */
+@layer components {
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-2xl border border-border shadow-card;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary text-white font-semibold text-body-sm rounded-lg shadow-button transition-all duration-200 hover:bg-primary-dark hover:shadow-button-hover hover:-translate-y-px active:translate-y-0 active:shadow-button disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-surface-muted text-text-primary font-semibold text-body-sm rounded-lg transition-all duration-200 hover:bg-border active:bg-border-strong;
+  }
+
+  .btn-inverted {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#282C22] text-white font-semibold text-body-sm rounded-lg shadow-button transition-all duration-200 hover:bg-[#1C1F17] hover:shadow-button-hover hover:-translate-y-px active:translate-y-0 active:shadow-button;
+  }
+
+  .btn-outlined {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-transparent text-text-primary font-semibold text-body-sm rounded-lg border border-neutral transition-all duration-200 hover:bg-surface-muted hover:border-neutral-dark active:bg-border;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-neutral font-medium text-body-sm rounded-lg transition-all duration-200 hover:bg-surface-muted hover:text-text-primary;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-1.5 bg-[#FFF0F0] text-[#D92D20] font-medium text-caption rounded-lg border border-[#FFD6D6] transition-all duration-200 hover:bg-[#FFD6D6] hover:border-[#FFB3B3];
+  }
+
+  /* Form inputs */
+  .input {
+    @apply w-full px-4 py-3 bg-surface border border-border rounded-xl text-body text-text-primary placeholder:text-neutral-light outline-none transition-all duration-200 focus:border-primary focus:ring-2 focus:ring-primary/10;
+  }
+
+  .label {
+    @apply block text-body-sm font-medium text-text-secondary mb-1.5;
+  }
+
+  .select {
+    @apply input appearance-none bg-no-repeat cursor-pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2375786C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 2.5rem;
+  }
+
+  /* Progress bars */
+  .progress-bar {
+    @apply h-1.5 rounded-full bg-border overflow-hidden;
+  }
+
+  .progress-fill-green {
+    @apply h-full rounded-full bg-primary transition-all duration-700 ease-out;
+  }
+
+  .progress-fill-purple {
+    @apply h-full rounded-full bg-accent transition-all duration-700 ease-out;
+  }
+
+  /* Category badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-caption font-medium;
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-body-sm font-medium text-neutral transition-all duration-200 cursor-pointer hover:bg-primary-50 hover:text-primary;
+  }
+
+  .nav-link-active {
+    @apply bg-primary-50 text-primary font-semibold;
+  }
+
+  /* Stat cards */
+  .stat-card {
+    @apply card p-5 flex flex-col gap-3;
+  }
+
+  /* Scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #E5EDD9 transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+}
+
+/* ─── Utility Layer ───────────────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .slide-up {
+    animation: slideUp 0.35s ease-out;
+  }
+}
